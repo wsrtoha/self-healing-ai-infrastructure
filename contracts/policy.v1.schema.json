@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "policy.v1",
+ "title": "Remediation policy",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "version",
+  "kill_switch",
+  "scope",
+  "allow"
+ ],
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+  },
+  "kill_switch": {
+   "type": "boolean"
+  },
+  "scope": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "type": "string"
+   }
+  },
+  "allow": {
+   "type": "array",
+   "maxItems": 64,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "target",
+     "action",
+     "risk"
+    ],
+    "properties": {
+     "target": {
+      "type": "string"
+     },
+     "action": {
+      "enum": [
+       "restart_service",
+       "recycle_relay",
+       "remount_volume",
+       "promote_replica"
+      ]
+     },
+     "risk": {
+      "enum": [
+       "ROUTINE",
+       "HIGH"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "x-limits": {
+  "max_bytes": 16384,
+  "unreadable_or_invalid": "controller holds every target",
+  "risk_floor": "promote_replica is always HIGH; a lower declared risk is rejected (POLICY_RISK_BELOW_FLOOR)",
+  "compatibility": "promote_replica only on database, remount_volume only on storage, recycle_relay only on orchestration; restart_service on any target (POLICY_ACTION_TARGET_MISMATCH otherwise)"
+ }
+}

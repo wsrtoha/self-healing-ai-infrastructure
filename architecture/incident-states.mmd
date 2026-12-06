@@ -1,0 +1,21 @@
+stateDiagram-v2
+  [*] --> OPEN: confirmed bad (hysteresis), root target
+  [*] --> HOLD: target telemetry missing
+  OPEN --> ACTING: reserved
+  ACTING --> OPEN: precheck aborted / reservation abandoned
+  ACTING --> HOLD: precheck found unsafe failover state / data-layer guard refused
+  ACTING --> RECOVERING: effect reported
+  ACTING --> HOLD: effect indeterminate (crash or lost acknowledgement, target cannot say)
+  ACTING --> OPEN: target confirms the effect never ran / target already healthy (conditional effect refused)
+  RECOVERING --> RESOLVED: independent probe verified
+  RECOVERING --> OPEN: verification failed, budget left (backoff)
+  RECOVERING --> ESCALATED: verification failed, budget exhausted
+  RECOVERING --> HOLD: probe unavailable or malformed / split-brain risk
+  OPEN --> SELF_RESOLVED: healthy again, no effect was made
+  OPEN --> RESOLVED: healthy again after an effect, probe confirms
+  OPEN --> HOLD: probe disagrees, fault unconfirmed, no allowed action, failover unsafe, recheck inconclusive
+  OPEN --> ESCALATED: incident, reservation or target budget exhausted
+  HOLD --> OPEN: operator release (explicit acceptance if an effect is indeterminate) / target telemetry restored
+  ESCALATED --> OPEN: operator release (fresh budget, breaker still applies)
+  RECOVERING --> RESOLVED: repair, last action verified (store left inconsistent by an older version)
+  RECOVERING --> HOLD: repair, state cannot be explained

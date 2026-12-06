@@ -1,0 +1,12 @@
+{
+ "approval_id": "ap-example",
+ "incident_id": "INC-database-1",
+ "target": "database",
+ "action": "promote_replica",
+ "policy_version": "p-1",
+ "evidence_digest": "7c2101abb62725b24560c57eabd5515d482e5b0ed93432d7f51da8f925450cb4",
+ "nonce": "n-example",
+ "issued_at": 100.0,
+ "expires_at": 400.0,
+ "mac": "bbbdc6c1072af10a1177da5788d2182e891ec8494e06a5e11749cd67de8b161c"
+}

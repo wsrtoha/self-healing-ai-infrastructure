@@ -1,0 +1,43 @@
+{
+ "version": "p-1",
+ "kill_switch": false,
+ "scope": [
+  "consumer",
+  "database",
+  "inference",
+  "orchestration",
+  "storage"
+ ],
+ "allow": [
+  {
+   "target": "storage",
+   "action": "remount_volume",
+   "risk": "ROUTINE"
+  },
+  {
+   "target": "database",
+   "action": "restart_service",
+   "risk": "ROUTINE"
+  },
+  {
+   "target": "database",
+   "action": "promote_replica",
+   "risk": "HIGH"
+  },
+  {
+   "target": "orchestration",
+   "action": "recycle_relay",
+   "risk": "ROUTINE"
+  },
+  {
+   "target": "inference",
+   "action": "restart_service",
+   "risk": "ROUTINE"
+  },
+  {
+   "target": "consumer",
+   "action": "restart_service",
+   "risk": "ROUTINE"
+  }
+ ]
+}

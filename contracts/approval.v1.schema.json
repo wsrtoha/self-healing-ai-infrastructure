@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "approval.v1",
+ "title": "Owner approval for one HIGH-risk modeled effect (fixture authority)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "approval_id",
+  "incident_id",
+  "target",
+  "action",
+  "policy_version",
+  "evidence_digest",
+  "nonce",
+  "issued_at",
+  "expires_at",
+  "mac"
+ ],
+ "properties": {
+  "approval_id": {
+   "type": "string"
+  },
+  "incident_id": {
+   "type": "string"
+  },
+  "target": {
+   "type": "string"
+  },
+  "action": {
+   "type": "string"
+  },
+  "policy_version": {
+   "type": "string"
+  },
+  "evidence_digest": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "nonce": {
+   "type": "string",
+   "description": "single use, consumed when the action is reserved"
+  },
+  "issued_at": {
+   "type": "number"
+  },
+  "expires_at": {
+   "type": "number"
+  },
+  "mac": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "HMAC-SHA256 over the canonical JSON of the other fields, under the public FIXTURE_KEY"
+  }
+ }
+}

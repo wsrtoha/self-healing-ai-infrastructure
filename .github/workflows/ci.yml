@@ -1,0 +1,61 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Unit tests (any ResourceWarning fails the job)
+        run: |
+          python3 -W always::ResourceWarning -m unittest discover -s tests -v 2>&1 | tee unit.log
+          test "${PIPESTATUS[0]}" -eq 0
+          ! grep -q "ResourceWarning" unit.log
+      - name: Privacy scan (self-test, then tracked files)
+        run: |
+          python3 tests/privacy_scan.py --self-test
+          python3 tests/privacy_scan.py
+  secret-scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: detect-secrets, unfiltered, checked against the reviewed baseline
+        run: |
+          pip install "detect-secrets==1.5.0"
+          python3 tests/credential_gate.py --self-test
+          python3 tests/credential_gate.py
+  demos:
+    runs-on: ubuntu-24.04
+    needs: tests
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Demonstrations A-L (release gate)
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/demo-results
+        run: python3 demo/run_demos.py
+      - name: Compare with committed results
+        run: diff -u demo/results/results.json "${{ runner.temp }}/demo-results/results.json"
+      - name: Record versions and checksums
+        if: always()
+        run: |
+          cd "${{ runner.temp }}/demo-results"
+          { echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"; echo "python: $(python3 --version)"; echo "commit: ${GITHUB_SHA}"; echo "run: ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"; } > versions.txt
+          sha256sum *.json *.md versions.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: demo-results
+          path: ${{ runner.temp }}/demo-results

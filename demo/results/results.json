@@ -1,0 +1,1282 @@
+{
+ "checks": [
+  {
+   "expected": [
+    "HEALTHY"
+   ],
+   "id": "A-1",
+   "observed": [
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "healthy baseline: all targets HEALTHY"
+  },
+  {
+   "expected": [
+    0,
+    0,
+    0
+   ],
+   "id": "A-2",
+   "observed": [
+    0,
+    0,
+    0
+   ],
+   "outcome": "PASS",
+   "title": "healthy baseline: no modeled effect, incident or notification"
+  },
+  {
+   "expected": true,
+   "id": "A-3",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "event chain verifies"
+  },
+  {
+   "expected": [
+    0,
+    0
+   ],
+   "id": "B-1",
+   "observed": [
+    0,
+    0
+   ],
+   "outcome": "PASS",
+   "title": "blip shorter than hysteresis: no incident, no effect"
+  },
+  {
+   "expected": [
+    "PROBE_FAILED",
+    "VERIFIED"
+   ],
+   "id": "B-2",
+   "observed": [
+    "PROBE_FAILED",
+    "VERIFIED"
+   ],
+   "outcome": "PASS",
+   "title": "transient fault: first attempt fails verification, second verified"
+  },
+  {
+   "expected": true,
+   "id": "B-3",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "retry waited at least the backoff base"
+  },
+  {
+   "expected": [
+    "INDEPENDENTLY_VERIFIED",
+    "HEALTHY"
+   ],
+   "id": "B-4",
+   "observed": [
+    "INDEPENDENTLY_VERIFIED",
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "incident resolved by independent verification, target HEALTHY"
+  },
+  {
+   "expected": [
+    "INCIDENT_OPENED",
+    "ACTION_RESERVED",
+    "ACTION_STARTED",
+    "EFFECT_REPORTED",
+    "VERIFICATION_FAILED",
+    "INCIDENT_OPEN",
+    "ACTION_RESERVED",
+    "ACTION_STARTED",
+    "EFFECT_REPORTED",
+    "RECOVERY_VERIFIED",
+    "INCIDENT_RESOLVED"
+   ],
+   "id": "B-5",
+   "observed": [
+    "INCIDENT_OPENED",
+    "ACTION_RESERVED",
+    "ACTION_STARTED",
+    "EFFECT_REPORTED",
+    "VERIFICATION_FAILED",
+    "INCIDENT_OPEN",
+    "ACTION_RESERVED",
+    "ACTION_STARTED",
+    "EFFECT_REPORTED",
+    "RECOVERY_VERIFIED",
+    "INCIDENT_RESOLVED"
+   ],
+   "outcome": "PASS",
+   "title": "exact evidence trail for the target"
+  },
+  {
+   "expected": [
+    [
+     "storage",
+     "remount_volume"
+    ]
+   ],
+   "id": "C-1",
+   "observed": [
+    [
+     "storage",
+     "remount_volume"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "upstream storage fault: only storage remediated"
+  },
+  {
+   "expected": [
+    "consumer",
+    "database",
+    "inference",
+    "orchestration"
+   ],
+   "id": "C-2",
+   "observed": [
+    "consumer",
+    "database",
+    "inference",
+    "orchestration"
+   ],
+   "outcome": "PASS",
+   "title": "downstream targets suppressed, not acted on"
+  },
+  {
+   "expected": [
+    "HEALTHY"
+   ],
+   "id": "C-3",
+   "observed": [
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "all targets HEALTHY after upstream recovery"
+  },
+  {
+   "expected": [
+    "CYCLE",
+    "UNKNOWN_DEPENDENCY",
+    "RESERVED_NAME",
+    "SELF_DEPENDENCY"
+   ],
+   "id": "C-4",
+   "observed": [
+    "CYCLE",
+    "UNKNOWN_DEPENDENCY",
+    "RESERVED_NAME",
+    "SELF_DEPENDENCY"
+   ],
+   "outcome": "PASS",
+   "title": "invalid graphs rejected (cycle, unknown, reserved, self)"
+  },
+  {
+   "expected": [
+    "HOLD",
+    "TELEMETRY_DISAGREES_WITH_PROBE",
+    0
+   ],
+   "id": "C-5",
+   "observed": [
+    "HOLD",
+    "TELEMETRY_DISAGREES_WITH_PROBE",
+    0
+   ],
+   "outcome": "PASS",
+   "title": "telemetry says down, independent probe says up: HOLD, no effect"
+  },
+  {
+   "expected": 3,
+   "id": "D-1",
+   "observed": 3,
+   "outcome": "PASS",
+   "title": "persistent failure: effects stop at the incident budget"
+  },
+  {
+   "expected": [
+    "OPEN",
+    "ESCALATED"
+   ],
+   "id": "D-2",
+   "observed": [
+    "OPEN",
+    "ESCALATED"
+   ],
+   "outcome": "PASS",
+   "title": "breaker OPEN and incident ESCALATED"
+  },
+  {
+   "expected": [
+    1,
+    1
+   ],
+   "id": "D-3",
+   "observed": [
+    1,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "escalation recorded once and notified once"
+  },
+  {
+   "expected": [
+    true,
+    [
+     100.0,
+     200.0,
+     400.0,
+     400.0
+    ],
+    true
+   ],
+   "id": "D-4",
+   "observed": [
+    true,
+    [
+     100,
+     200.0,
+     400,
+     400
+    ],
+    true
+   ],
+   "outcome": "PASS",
+   "title": "after release: only half-open trials, cooldown doubles and is capped, trials respect it"
+  },
+  {
+   "expected": true,
+   "id": "D-5",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "no restart storm over 6000 simulated seconds"
+  },
+  {
+   "expected": [
+    [
+     "OK"
+    ],
+    "ESCALATED"
+   ],
+   "id": "E-1",
+   "observed": [
+    [
+     "OK"
+    ],
+    "ESCALATED"
+   ],
+   "outcome": "PASS",
+   "title": "action returns OK but service still broken: never HEALTHY"
+  },
+  {
+   "expected": [
+    true,
+    "PROBE_STALE",
+    "HOLD"
+   ],
+   "id": "E-2",
+   "observed": [
+    true,
+    "PROBE_STALE",
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "service fixed but probe stale: not declared HEALTHY"
+  },
+  {
+   "expected": [
+    true,
+    "PROBE_WRONG_TARGET",
+    "HOLD"
+   ],
+   "id": "E-3",
+   "observed": [
+    true,
+    "PROBE_WRONG_TARGET",
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "service fixed but probe wrong_target: not declared HEALTHY"
+  },
+  {
+   "expected": [
+    true,
+    "PROBE_UNAVAILABLE",
+    "HOLD"
+   ],
+   "id": "E-4",
+   "observed": [
+    true,
+    "PROBE_UNAVAILABLE",
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "service fixed but probe unavailable: not declared HEALTHY"
+  },
+  {
+   "expected": [
+    "PROBE_MALFORMED",
+    0,
+    "HOLD"
+   ],
+   "id": "E-6",
+   "observed": [
+    "PROBE_MALFORMED",
+    0,
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "malformed probe answer (the string 'false'): not evidence, never RESOLVED, HOLD"
+  },
+  {
+   "expected": [
+    "ERROR",
+    "HEALTHY"
+   ],
+   "id": "E-5",
+   "observed": [
+    "ERROR",
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "action returns ERROR but probe verifies: judged by the probe"
+  },
+  {
+   "expected": 0,
+   "id": "F-1",
+   "observed": 0,
+   "outcome": "PASS",
+   "title": "kill switch: no modeled effect"
+  },
+  {
+   "expected": {
+    "bad_mac": 0,
+    "expired": 0,
+    "old_policy": 0,
+    "other_incident": 0,
+    "stale_evidence": 0
+   },
+   "id": "F-2",
+   "observed": {
+    "bad_mac": 0,
+    "expired": 0,
+    "old_policy": 0,
+    "other_incident": 0,
+    "stale_evidence": 0
+   },
+   "outcome": "PASS",
+   "title": "denied approvals (bad MAC, expired, other incident, old policy, stale evidence): no promotion"
+  },
+  {
+   "expected": 0,
+   "id": "F-3",
+   "observed": 0,
+   "outcome": "PASS",
+   "title": "revoked approval: no promotion"
+  },
+  {
+   "expected": [
+    1,
+    [
+     "APPROVAL_NONCE_USED"
+    ]
+   ],
+   "id": "F-4",
+   "observed": [
+    1,
+    [
+     "APPROVAL_NONCE_USED"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "valid approval promotes once; same nonce on a later incident is refused"
+  },
+  {
+   "expected": [
+    "NO_ALLOWED_ACTION",
+    0
+   ],
+   "id": "F-5",
+   "observed": [
+    "NO_ALLOWED_ACTION",
+    0
+   ],
+   "outcome": "PASS",
+   "title": "target/action not allowlisted: HOLD, no effect"
+  },
+  {
+   "expected": [
+    "POLICY_RISK_BELOW_FLOOR",
+    0,
+    [],
+    0
+   ],
+   "id": "F-6",
+   "observed": [
+    "POLICY_RISK_BELOW_FLOOR",
+    0,
+    [],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "policy lists promotion as ROUTINE: policy refused, HOLD, no promotion, no nonce used"
+  },
+  {
+   "expected": [
+    "POLICY_ACTION_TARGET_MISMATCH",
+    "POLICY_ACTION_TARGET_MISMATCH",
+    "POLICY_BAD_ALLOW_ENTRY",
+    "POLICY_BAD_ALLOW_ENTRY"
+   ],
+   "id": "F-7",
+   "observed": [
+    "POLICY_ACTION_TARGET_MISMATCH",
+    "POLICY_ACTION_TARGET_MISMATCH",
+    "POLICY_BAD_ALLOW_ENTRY",
+    "POLICY_BAD_ALLOW_ENTRY"
+   ],
+   "outcome": "PASS",
+   "title": "incompatible target/action and non-string target or action rejected with fixed codes"
+  },
+  {
+   "expected": [
+    [
+     "NOT_HELD"
+    ],
+    1,
+    1
+   ],
+   "id": "G-1",
+   "observed": [
+    [
+     "NOT_HELD"
+    ],
+    1,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "two controllers and replayed telemetry: one lease holder, one effect"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "ABANDONED",
+     "VERIFIED_OK"
+    ],
+    1
+   ],
+   "id": "G-2",
+   "observed": [
+    true,
+    [
+     "ABANDONED",
+     "VERIFIED_OK"
+    ],
+    1
+   ],
+   "outcome": "PASS",
+   "title": "crash after reservation: ABANDONED, then one effect"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "NOT_APPLIED",
+     "VERIFIED_OK"
+    ],
+    "HEALTHY",
+    1
+   ],
+   "id": "G-3",
+   "observed": [
+    true,
+    [
+     "NOT_APPLIED",
+     "VERIFIED_OK"
+    ],
+    "HEALTHY",
+    1
+   ],
+   "outcome": "PASS",
+   "title": "crash after STARTED, target confirms the effect never ran: closed as NOT_APPLIED, one bounded retry, one effect"
+  },
+  {
+   "expected": [
+    true,
+    "INDETERMINATE",
+    "HOLD",
+    0
+   ],
+   "id": "G-3b",
+   "observed": [
+    true,
+    "INDETERMINATE",
+    "HOLD",
+    0
+   ],
+   "outcome": "PASS",
+   "title": "crash after STARTED, target cannot say: INDETERMINATE, HOLD, no retry"
+  },
+  {
+   "expected": [
+    true,
+    "RECONCILED_APPLIED",
+    "HEALTHY",
+    1
+   ],
+   "id": "G-4",
+   "observed": [
+    true,
+    "RECONCILED_APPLIED",
+    "HEALTHY",
+    1
+   ],
+   "outcome": "PASS",
+   "title": "crash after the effect: reconciled as applied, verified, still one effect"
+  },
+  {
+   "expected": [
+    0,
+    "PRECHECK_TARGET_RECOVERED",
+    "SELF_RESOLVED",
+    "HEALTHY"
+   ],
+   "id": "G-5",
+   "observed": [
+    0,
+    "PRECHECK_TARGET_RECOVERED",
+    "SELF_RESOLVED",
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "target recovers between reservation and effect: fresh probe aborts, no effect"
+  },
+  {
+   "expected": [
+    0,
+    [
+     "TARGET_HEALTHY"
+    ],
+    "VERIFIED_ON_RECHECK",
+    "HEALTHY"
+   ],
+   "id": "G-6",
+   "observed": [
+    0,
+    [
+     "TARGET_HEALTHY"
+    ],
+    "VERIFIED_ON_RECHECK",
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "target recovers after STARTED: the conditional effect is refused at the target, no restart"
+  },
+  {
+   "expected": [
+    1,
+    [
+     [
+      "ACK_LOST_APPLIED",
+      "VERIFIED"
+     ]
+    ],
+    "HEALTHY"
+   ],
+   "id": "G-7",
+   "observed": [
+    1,
+    [
+     [
+      "ACK_LOST_APPLIED",
+      "VERIFIED"
+     ]
+    ],
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "acknowledgement lost after the effect, target confirms it ran: verified, one effect, not treated as ERROR"
+  },
+  {
+   "expected": [
+    1,
+    [
+     "INDETERMINATE"
+    ],
+    "HOLD"
+   ],
+   "id": "G-8",
+   "observed": [
+    1,
+    [
+     "INDETERMINATE"
+    ],
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "acknowledgement lost and the target cannot say: one effect, INDETERMINATE, HOLD, no blind retry"
+  },
+  {
+   "expected": [
+    "WATCHDOG_LOST",
+    0
+   ],
+   "id": "H-1",
+   "observed": [
+    "WATCHDOG_LOST",
+    0
+   ],
+   "outcome": "PASS",
+   "title": "watchdog unavailable: HOLD, no effect"
+  },
+  {
+   "expected": [
+    [
+     "POLICY_NOT_JSON",
+     0
+    ],
+    [
+     "POLICY_BAD_ALLOW",
+     0
+    ]
+   ],
+   "id": "H-2",
+   "observed": [
+    [
+     "POLICY_NOT_JSON",
+     0
+    ],
+    [
+     "POLICY_BAD_ALLOW",
+     0
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "unreadable or invalid policy: HOLD, no effect"
+  },
+  {
+   "expected": [
+    "STORE_WRITE_FAILED",
+    0
+   ],
+   "id": "H-3",
+   "observed": [
+    "STORE_WRITE_FAILED",
+    0
+   ],
+   "outcome": "PASS",
+   "title": "store refuses writes: HOLD, no effect"
+  },
+  {
+   "expected": [
+    "REJECTED:NOT_JSON",
+    "REJECTED:WRONG_KEYS",
+    "REJECTED:OVERSIZE",
+    "REJECTED:DUPLICATE_KEY"
+   ],
+   "id": "H-4",
+   "observed": [
+    "REJECTED:NOT_JSON",
+    "REJECTED:WRONG_KEYS",
+    "REJECTED:OVERSIZE",
+    "REJECTED:DUPLICATE_KEY"
+   ],
+   "outcome": "PASS",
+   "title": "malformed telemetry rejected with fixed codes"
+  },
+  {
+   "expected": [
+    "ESCALATED",
+    [
+     "FAILED",
+     3
+    ],
+    1
+   ],
+   "id": "H-5",
+   "observed": [
+    "ESCALATED",
+    [
+     "FAILED",
+     3
+    ],
+    1
+   ],
+   "outcome": "PASS",
+   "title": "lost notification: escalation durable, delivery retried a bounded number of times, then reported as undelivered"
+  },
+  {
+   "expected": [
+    "TELEMETRY_LOST",
+    [
+     "HOLD"
+    ],
+    0
+   ],
+   "id": "H-6",
+   "observed": [
+    "TELEMETRY_LOST",
+    [
+     "HOLD"
+    ],
+    0
+   ],
+   "outcome": "PASS",
+   "title": "telemetry collector lost: HOLD everywhere, no effect"
+  },
+  {
+   "expected": [
+    1,
+    [
+     "replica"
+    ],
+    "HEALTHY"
+   ],
+   "id": "I-1",
+   "observed": [
+    1,
+    [
+     "replica"
+    ],
+    "HEALTHY"
+   ],
+   "outcome": "PASS",
+   "title": "failover with readiness, authority and verification: one promotion, one writer"
+  },
+  {
+   "expected": [
+    0,
+    [
+     "primary"
+    ],
+    "HOLD"
+   ],
+   "id": "I-2",
+   "observed": [
+    0,
+    [
+     "primary"
+    ],
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "suspected partition: no promotion, HOLD"
+  },
+  {
+   "expected": [
+    0,
+    "REPLICA_NOT_READY"
+   ],
+   "id": "I-3",
+   "observed": [
+    0,
+    "REPLICA_NOT_READY"
+   ],
+   "outcome": "PASS",
+   "title": "replica not ready: no promotion"
+  },
+  {
+   "expected": [
+    0,
+    [
+     "primary"
+    ],
+    "PRIMARY_NOT_FENCED",
+    "HOLD"
+   ],
+   "id": "I-4",
+   "observed": [
+    0,
+    [
+     "primary"
+    ],
+    "PRIMARY_NOT_FENCED",
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "old primary not fenced (still a writer): no promotion, HOLD"
+  },
+  {
+   "expected": [
+    0,
+    [
+     "primary"
+    ],
+    "HOLD"
+   ],
+   "id": "I-5",
+   "observed": [
+    0,
+    [
+     "primary"
+    ],
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "primary returns between reservation and effect: fresh precheck aborts, one writer, HOLD"
+  },
+  {
+   "expected": [
+    0,
+    [
+     "primary"
+    ],
+    [
+     "PRIMARY_ALIVE"
+    ],
+    "EFFECT_REFUSED_BY_GUARD"
+   ],
+   "id": "I-6",
+   "observed": [
+    0,
+    [
+     "primary"
+    ],
+    [
+     "PRIMARY_ALIVE"
+    ],
+    "EFFECT_REFUSED_BY_GUARD"
+   ],
+   "outcome": "PASS",
+   "title": "primary returns after STARTED: the modeled data-layer guard refuses, still one writer"
+  },
+  {
+   "expected": [
+    "SPLIT_BRAIN_RISK",
+    "HOLD"
+   ],
+   "id": "I-7",
+   "observed": [
+    "SPLIT_BRAIN_RISK",
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "second writer appears after promotion: detected as split-brain risk, HOLD, not HEALTHY"
+  },
+  {
+   "expected": [
+    0,
+    [],
+    [
+     "UPSTREAM_NOT_READY"
+    ],
+    "HOLD"
+   ],
+   "id": "I-8",
+   "observed": [
+    0,
+    [],
+    [
+     "UPSTREAM_NOT_READY"
+    ],
+    "HOLD"
+   ],
+   "outcome": "PASS",
+   "title": "storage fails after STARTED: promotion refused at the modeled data layer, no writer added, HOLD"
+  },
+  {
+   "expected": [
+    "ESCALATED",
+    "OPEN",
+    3
+   ],
+   "id": "J-1",
+   "observed": [
+    "ESCALATED",
+    "OPEN",
+    3
+   ],
+   "outcome": "PASS",
+   "title": "cold restart from durable state: escalation and breaker survive, no new effect"
+  },
+  {
+   "expected": [
+    "INVALID_TIME_VALUE",
+    "INVALID_TIME_VALUE",
+    "INVALID_TIME_VALUE",
+    "CLOCK_REGRESSION"
+   ],
+   "id": "J-2",
+   "observed": [
+    "INVALID_TIME_VALUE",
+    "INVALID_TIME_VALUE",
+    "INVALID_TIME_VALUE",
+    "CLOCK_REGRESSION"
+   ],
+   "outcome": "PASS",
+   "title": "NaN, negative, infinite and regressing time refused"
+  },
+  {
+   "expected": [
+    "REJECTED:BAD_TARGET_NAME",
+    false
+   ],
+   "id": "J-3",
+   "observed": [
+    "REJECTED:BAD_TARGET_NAME",
+    false
+   ],
+   "outcome": "PASS",
+   "title": "instruction-like telemetry text is refused and never stored"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "RECOVERING",
+     [
+      "EFFECT_REPORTED"
+     ]
+    ],
+    "RESOLVED",
+    1,
+    1
+   ],
+   "id": "K-1",
+   "observed": [
+    true,
+    [
+     "RECOVERING",
+     [
+      "EFFECT_REPORTED"
+     ]
+    ],
+    "RESOLVED",
+    1,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "crash inside the verification transaction: nothing of it is kept; after restart verified once, one effect"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "RESOLVED",
+     [
+      "VERIFIED_OK"
+     ]
+    ],
+    "HEALTHY",
+    0,
+    1
+   ],
+   "id": "K-2",
+   "observed": [
+    true,
+    [
+     "RESOLVED",
+     [
+      "VERIFIED_OK"
+     ]
+    ],
+    "HEALTHY",
+    0,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "crash right after a successful verification: action and incident already agree; no repair, no second effect"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "OPEN",
+     [
+      "VERIFIED_FAIL"
+     ]
+    ],
+    "ESCALATED",
+    3,
+    3,
+    [
+     [
+      "SENT",
+      1
+     ]
+    ]
+   ],
+   "id": "K-3",
+   "observed": [
+    true,
+    [
+     "OPEN",
+     [
+      "VERIFIED_FAIL"
+     ]
+    ],
+    "ESCALATED",
+    3,
+    3,
+    [
+     [
+      "SENT",
+      1
+     ]
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "crash right after a failed verification: incident already OPEN with backoff; retried within budget, then escalated"
+  },
+  {
+   "expected": [
+    "RECOVERING",
+    "RESOLVED",
+    "HEALTHY",
+    1,
+    1
+   ],
+   "id": "K-4",
+   "observed": [
+    "RECOVERING",
+    "RESOLVED",
+    "HEALTHY",
+    1,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "a store left with a verified action and a RECOVERING incident is repaired once, without an effect"
+  },
+  {
+   "expected": [
+    [
+     [
+      "INTENT",
+      0
+     ]
+    ],
+    [
+     [
+      "SENT",
+      1
+     ]
+    ],
+    1,
+    "ESCALATED"
+   ],
+   "id": "K-5",
+   "observed": [
+    [
+     [
+      "INTENT",
+      0
+     ]
+    ],
+    [
+     [
+      "SENT",
+      1
+     ]
+    ],
+    1,
+    "ESCALATED"
+   ],
+   "outcome": "PASS",
+   "title": "escalation intent written with the transition survives a crash before delivery and is delivered after restart"
+  },
+  {
+   "expected": [
+    [
+     [
+      "UNCONFIRMED",
+      3
+     ]
+    ],
+    0,
+    1
+   ],
+   "id": "K-6",
+   "observed": [
+    [
+     [
+      "UNCONFIRMED",
+      3
+     ]
+    ],
+    0,
+    1
+   ],
+   "outcome": "PASS",
+   "title": "delivery attempts are bounded even when every attempt is interrupted; the row ends UNCONFIRMED"
+  },
+  {
+   "expected": [
+    [
+     [
+      "FAILED",
+      1
+     ]
+    ],
+    [
+     [
+      "SENT",
+      2
+     ]
+    ],
+    1,
+    0
+   ],
+   "id": "K-7",
+   "observed": [
+    [
+     [
+      "FAILED",
+      1
+     ]
+    ],
+    [
+     [
+      "SENT",
+      2
+     ]
+    ],
+    1,
+    0
+   ],
+   "outcome": "PASS",
+   "title": "a failed delivery is retried after an interval and succeeds when the notifier returns"
+  },
+  {
+   "expected": [
+    "HELD",
+    "LOST",
+    0,
+    "STALE_FENCING_TOKEN",
+    "NOT_APPLIED",
+    true
+   ],
+   "id": "K-8",
+   "observed": [
+    "HELD",
+    "LOST",
+    0,
+    "STALE_FENCING_TOKEN",
+    "NOT_APPLIED",
+    true
+   ],
+   "outcome": "PASS",
+   "title": "a holder that lost the lease mid-action: the modeled target refuses its late effect and it writes nothing more"
+  },
+  {
+   "expected": [
+    [
+     [
+      "SENT",
+      2
+     ]
+    ],
+    1
+   ],
+   "id": "K-9",
+   "observed": [
+    [
+     [
+      "SENT",
+      2
+     ]
+    ],
+    1
+   ],
+   "outcome": "PASS",
+   "title": "watchdog alert interrupted after its claim is retried after an interval and delivered once"
+  },
+  {
+   "expected": [
+    false,
+    0
+   ],
+   "id": "L-1",
+   "observed": [
+    false,
+    0
+   ],
+   "outcome": "LIMITATION",
+   "title": "telemetry is not authenticated: spoofed 'healthy' masks a real fault"
+  },
+  {
+   "expected": 1,
+   "id": "L-2",
+   "observed": 1,
+   "outcome": "LIMITATION",
+   "title": "kill switch flipped inside the STARTED-to-effect window is not seen"
+  },
+  {
+   "expected": true,
+   "id": "L-3",
+   "observed": true,
+   "outcome": "LIMITATION",
+   "title": "anyone with write access to the file can rewrite history and rebuild the chain"
+  },
+  {
+   "expected": 1,
+   "id": "L-4",
+   "observed": 1,
+   "outcome": "LIMITATION",
+   "title": "fixture approval key is public: anyone with the repository can sign an approval"
+  },
+  {
+   "expected": [
+    false,
+    "RESOLVED"
+   ],
+   "id": "L-6",
+   "observed": [
+    false,
+    "RESOLVED"
+   ],
+   "outcome": "LIMITATION",
+   "title": "the probe is trusted: a well-formed but wrong 'healthy' answer closes the incident on a broken service"
+  },
+  {
+   "expected": [
+    2,
+    1,
+    [
+     [
+      "SENT",
+      2
+     ]
+    ]
+   ],
+   "id": "L-7",
+   "observed": [
+    2,
+    1,
+    [
+     [
+      "SENT",
+      2
+     ]
+    ]
+   ],
+   "outcome": "LIMITATION",
+   "title": "notification delivery is at least once: a crash between the send and its record repeats the message under the same key"
+  },
+  {
+   "expected": [
+    1,
+    "INDETERMINATE",
+    "HOLD"
+   ],
+   "id": "L-5",
+   "observed": [
+    1,
+    "INDETERMINATE",
+    "HOLD"
+   ],
+   "outcome": "LIMITATION",
+   "title": "effect happened but cannot be looked up: stays INDETERMINATE until an operator decides"
+  }
+ ],
+ "counts": {
+  "FAIL": 0,
+  "LIMITATION": 7,
+  "PASS": 66
+ },
+ "guarded_attempts": {
+  "socket": 0,
+  "subprocess": 0
+ }
+}

@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph SIM[Simulated environment - in memory]
+    S[storage] --> D[database] --> O[orchestration]
+    O --> I[inference]
+    O --> C[consumer]
+    R[(replica)]
+  end
+  SIM -- telemetry JSON --> P[strict parser]
+  P --> L[(SQLite ledger)]
+  L --> A[assess and diagnose]
+  A --> X[decide: hysteresis, policy, budgets, breaker, approval]
+  POL[policy.json - bounded read] --> X
+  X -- reserve / recheck / STARTED --> L
+  X -- modeled effect (promotion: compare-and-set guard) --> SIM
+  PR[independent probe] -- confirm fault and upstreams, re-probe before effect, verify recovery --> X
+  PR -. reads .-> SIM
+  X -- durable first --> N[notification intent - fake]
+  W[watchdog - observer] -- heartbeat, alerts only --> L
+  W -. no adapter, SQL authorizer .-> L

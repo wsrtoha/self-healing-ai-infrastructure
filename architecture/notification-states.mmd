@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> INTENT: committed in the same transaction as the state change it reports (stable key)
+  INTENT --> SENDING: attempt claimed and counted before the send
+  SENDING --> SENT: send returned, result recorded
+  SENDING --> FAILED: send raised, result recorded
+  FAILED --> SENDING: next attempt when due (10 s, doubling), below the limit
+  SENDING --> SENDING: result never recorded (crash), attempted again under the same key
+  SENDING --> UNCONFIRMED: limit reached, last result never recorded (may or may not have arrived)
+  FAILED --> [*]: limit reached, reported as undelivered, not sent again

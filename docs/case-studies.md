@@ -1,0 +1,20 @@
+# Historical case studies behind the design
+
+The lab's scenarios come from reliability problems the author met while running a personal automation system (n8n workflows, containers in a Linux virtual machine on a Windows host, PostgreSQL, a cloud-hosted watchdog). That system is personal, single-user and not a client deployment. Nothing below was re-executed for this repository, and none of the lab's results measure that system.
+
+Source classes, as recorded in the author's private sanitized reliability record of 2026-12-03:
+
+- **OBSERVED** – happened in operation or in a deliberate test, with a recorded date.
+- **ARTIFACT** – visible in the workflow code or export; existence of an artifact does not establish its outcome.
+
+The private record itself is not published. A separate source reconciliation was requested in parallel and had not returned when this version was built, so the list is limited to the cases below and adds no newer results (still true for v0.1.2).
+
+| Case | What happened | Class | Recorded result and limits | What the lab takes from it |
+|---|---|---|---|---|
+| R1 Relay exhaustion | A virtualization networking relay ran out of capacity while the containers themselves were healthy, so services looked alive but could not do their work. Diagnosed 2026-07-21; bounded by a scheduled daily recycle, first verified 2026-07-24. | OBSERVED | No recurrence recorded through 2026-09-05. Internals of the relay were not inspectable. | Liveness is not enough: separate functional checks (`DEGRADED`, `NOT_FUNCTIONAL`); `recycle_relay` as a bounded routine action. |
+| R2 Unattended recovery after a deliberate shutdown | The virtual machine was shut down on purpose on 2026-07-19 to test whether a supervision loop and a single start script would bring the stack back without the author. | OBSERVED (deliberate test) | About 6 minutes in that one test. A single observation, not a recovery-time objective. | Recovery must be verified independently, and a restart is not proof of health. |
+| R3 Cold-boot ordering race | After a reboot, containers could start before the disks they needed were mounted. Found 2026-08-03; fixed by declaring the mount dependency in the service manager; closed 2026-08-15 after unattended reboots. | OBSERVED | No recurrence across 4 days after the reboots. | Dependency-aware diagnosis: an upstream (storage) fault must be fixed first, and downstream symptoms suppressed. |
+| R7 Silent ingestion failure | A message-intake workflow failed for 3 days without a single alert, because its error branch was handled and swallowed. Led to a standing rule and a sweep of all workflows for handled-error branches. | OBSERVED | Sweep checklist: handled-error branches, read bounds, string-built SQL. | Missing evidence is `UNKNOWN`, never healthy; telemetry loss is its own failure and holds the system. |
+| R8 Cloud watchdog during a host outage | During a 3-day outage of the host (2026-07-31 to 2026-08-03), a cloud-hosted watchdog kept alerting and sent a correct recovery notice. | OBSERVED + ARTIFACT | 16 alerts plus one recovery notice. | A watchdog on separate infrastructure with no remediation authority; one alert per staleness episode. |
+
+Controls visible in the historical workflow artifacts (class ARTIFACT, outcomes not re-verified): first-node kill switches; an approval gate that fails closed when its configuration is unreadable, with timeouts, replay protection and operator-only callbacks (an isolated demonstration of the sanitized exports later found the operator check and the replay guard of that gate inert because of a condition-format error, recorded 2026-12-04 UTC; the operator reports fixing and live-checking them the same day, and a rerun of the demonstration against the fixed versions passed; details are in the published governed-automation package); idempotency keys and claim/lease locks; durable-first error recording (record written before the alert is attempted); and a preference for failing closed and alerting over automatic retry, with ambiguous deliveries not retried automatically. The lab implements its own versions of these ideas; it does not reuse that code.

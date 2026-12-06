@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> RESERVED: one transaction (incident, attempt, nonce, lease epoch)
+  RESERVED --> ABANDONED: fresh recheck or re-probe failed, or crash (effect never invoked)
+  RESERVED --> STARTED: committed before the effect
+  STARTED --> EFFECT_REPORTED: adapter returned (code recorded, not trusted)
+  STARTED --> REFUSED: conditional effect refused at the target (nothing changed)
+  STARTED --> NOT_APPLIED: no answer or crash, target confirms the effect never ran (bounded retry allowed)
+  STARTED --> INDETERMINATE: no answer or crash, target cannot say (held for an operator)
+  STARTED --> EFFECT_REPORTED: no answer or crash, lookup APPLIED (no re-execution)
+  EFFECT_REPORTED --> VERIFIED_OK: probe: same target, fresh, healthy
+  EFFECT_REPORTED --> VERIFIED_FAIL: probe failed, stale, wrong target, unavailable, malformed, split-brain risk

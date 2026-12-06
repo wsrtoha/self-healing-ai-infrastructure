@@ -1,0 +1,8 @@
+{
+ "obs_id": "o-17",
+ "target": "database",
+ "signal": "readiness",
+ "ok": true,
+ "observed_at": 120.0,
+ "seq": 17
+}

@@ -1,0 +1,15 @@
+{
+ "storage": [],
+ "database": [
+  "storage"
+ ],
+ "orchestration": [
+  "database"
+ ],
+ "inference": [
+  "orchestration"
+ ],
+ "consumer": [
+  "orchestration"
+ ]
+}
