@@ -6,7 +6,7 @@ The lab models a five-part stack (storage, database, orchestration, inference, a
 
 It runs on the Python 3.11+ standard library and SQLite. No network, no shell, no real services, no privileges.
 
-> **Scope and maturity.** This is a synthetic lab. It is not a product, not a deployment and not an autonomous operator for real infrastructure. All services, faults, probes, notifications and "remediation actions" are simulated in memory; a modeled effect is a method call that changes simulated state. The design draws on reliability problems the author met while running a personal automation system; those cases are described separately in [docs/case-studies.md](docs/case-studies.md), each with its source class, and none of the lab's results are measurements of that system.
+> **Scope and maturity.** This is a synthetic lab. It is not a product, not a deployment and not an autonomous operator for real infrastructure. All services, faults, probes, notifications and "remediation actions" are simulated in memory; a modeled effect is a method call that changes simulated state. The design draws on reliability problems the author met while running a personal automation system; those cases are described separately in [docs/case-studies.md](docs/case-studies.md), each with its source class, and none of the lab's results are measurements of that system. It is a service-recovery lab: the inference node represents a generic downstream service. The lab does not run or route AI models; its authorization checks apply only to simulated remediation actions.
 
 ## Architecture
 
