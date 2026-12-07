@@ -8,6 +8,32 @@ It runs on the Python 3.11+ standard library and SQLite. No network, no shell, n
 
 > **Scope and maturity.** This is a synthetic lab. It is not a product, not a deployment and not an autonomous operator for real infrastructure. All services, faults, probes, notifications and "remediation actions" are simulated in memory; a modeled effect is a method call that changes simulated state. The design draws on reliability problems the author met while running a personal automation system; those cases are described separately in [docs/case-studies.md](docs/case-studies.md), each with its source class, and none of the lab's results are measurements of that system.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph SIM[Simulated environment - in memory]
+    S[storage] --> D[database] --> O[orchestration]
+    O --> I[inference]
+    O --> C[consumer]
+    R[(replica)]
+  end
+  SIM -- telemetry JSON --> P[strict parser]
+  P --> L[(SQLite ledger)]
+  L --> A[assess and diagnose]
+  A --> X[decide: hysteresis, policy, budgets, breaker, approval]
+  POL[policy.json - bounded read] --> X
+  X -- reserve / recheck / STARTED --> L
+  X -- modeled effect (promotion: compare-and-set guard) --> SIM
+  PR[independent probe] -- confirm fault and upstreams, re-probe before effect, verify recovery --> X
+  PR -. reads .-> SIM
+  X -- durable first --> N[notification intent - fake]
+  W[watchdog - observer] -- heartbeat, alerts only --> L
+  W -. no adapter, SQL authorizer .-> L
+```
+
+Source: [`architecture/components.mmd`](architecture/components.mmd).
+
 ## What it does
 
 | Step | Module | Behavior in this lab |
