@@ -7,7 +7,7 @@
 | Hysteresis, backoff, budgets, circuit breaker | TESTED (synthetic) | bounded recycle OBSERVED (R1) | |
 | Allowlist, scope, kill switch, built-in risk floor, fresh recheck and re-probe before effect | TESTED (synthetic) | kill switches ARTIFACT | |
 | Owner approval bound to incident, evidence and policy, single-use | TESTED (synthetic, fixture key) | approval gate ARTIFACT | real owner identity and key custody |
-| Durable incident/action ledger, crash and lost-acknowledgement reconciliation by lookup, INDETERMINATE hold | TESTED (synthetic, SQLite) | idempotency keys ARTIFACT | exactly-once external effects (not claimed) |
+| Durable incident/action ledger, crash and lost-acknowledgment reconciliation by lookup, INDETERMINATE hold | TESTED (synthetic, SQLite) | idempotency keys ARTIFACT | exactly-once external effects (not claimed) |
 | Conditional effects at the target (fencing token, dependency, target state) | TESTED (modeled adapter) | none | conditional operations on real targets |
 | Independent post-action verification with a strict answer contract | TESTED (synthetic probe) | one deliberate recovery OBSERVED (R2) | probes of real services |
 | Independent watchdog with no remediation authority | TESTED (same host, SQL authorizer) | cloud watchdog OBSERVED (R8) | watchdog on separate infrastructure in this lab |

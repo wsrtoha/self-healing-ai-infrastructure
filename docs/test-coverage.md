@@ -19,7 +19,7 @@ The tests assert what happened to the simulated infrastructure (effect counts, w
 | D persistent failure, budget, breaker, half-open, no storm | D-1 to D-5 | `TestPersistentFailureAndBreaker` |
 | E success code but not healthy; stale, wrong-target, unavailable or malformed probe | E-1 to E-6 | `TestVerification`, `test_S2*` |
 | F kill switch; denied, expired, revoked, mismatched, replayed approvals; not allowlisted; policy cannot lower risk; malformed policy types | F-1 to F-7 | `TestAuthority`, `test_approval_binding`, `test_R1*`, `test_R4*` |
-| G duplicates, out of order, concurrency, crashes at four points, restart, change before or after STARTED, lost acknowledgement | G-1 to G-8 | `TestDurabilityAndConcurrency`, `test_R3*`, `test_R5`, `test_R10`, `test_S1d`-`test_S1g`, `test_S3*` |
+| G duplicates, out of order, concurrency, crashes at four points, restart, change before or after STARTED, lost acknowledgment | G-1 to G-8 | `TestDurabilityAndConcurrency`, `test_R3*`, `test_R5`, `test_R10`, `test_S1d`-`test_S1g`, `test_S3*` |
 | H watchdog, policy, store, telemetry, notification failures | H-1 to H-6 | `TestFailClosed`, `test_T2g`, `test_T2h` |
 | I constrained failover, partition, replica not ready, unfenced primary, primary returning or storage failing before or after STARTED, second writer after promotion | I-1 to I-8 | `TestFailover`, `test_R2*`, `test_S1a`-`test_S1c` |
 | J cold restart, invalid and regressing time, hostile strings | J-1 to J-3 | `test_J1_*`, `TestBoundaries`, `TestClockAndParsing` |
