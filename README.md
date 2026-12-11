@@ -1,5 +1,7 @@
 # Self-Healing AI Infrastructure (synthetic reliability lab)
 
+[![ci](https://github.com/wsrtoha/self-healing-ai-infrastructure/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/self-healing-ai-infrastructure/actions/workflows/ci.yml?query=branch%3Amain)
+
 A small, offline lab for one question: **when a service in an AI automation stack fails, when is it safe for software to fix it, and how do you know the fix worked?**
 
 The lab models a five-part stack (storage, database, orchestration, inference, a consumer) as a dependency graph, injects faults into simulated services, and runs a remediation controller against them. Before recording an action as STARTED, the controller requires independent fault confirmation, dependency readiness, an allowed target/action pair, and applicable budget, breaker and approval checks. The simulated target also checks its own conditions at the effect boundary. One documented gap remains open: a policy change or revocation that lands between STARTED and the effect. The controller declares recovery only when a separate probe confirms it, and when it cannot establish any of this safely, it stops and escalates.
@@ -7,6 +9,25 @@ The lab models a five-part stack (storage, database, orchestration, inference, a
 It runs on the Python 3.11+ standard library and SQLite. No network, no shell, no real services, no privileges.
 
 > **Scope and maturity.** This is a synthetic lab. It is not a product, not a deployment and not an autonomous operator for real infrastructure. All services, faults, probes, notifications and "remediation actions" are simulated in memory; a modeled effect is a method call that changes simulated state. The design draws on reliability problems the author met while running a personal automation system. Those cases are described separately in [docs/case-studies.md](docs/case-studies.md), each with its source class. None of the lab's results are measurements of that system. It is a service-recovery lab: the inference node represents a generic downstream service. The lab does not run or route AI models; its authorization checks apply only to simulated remediation actions.
+
+## Example in action
+
+The demonstrations inject faults into a simulated service graph and record what the controller does. They run offline and write no real effects:
+
+```
+python3 demo/run_demos.py
+```
+
+Excerpt (rows C-1, C-2, C-5, L-1) from the committed [`demo/results/summary.md`](demo/results/summary.md):
+
+| id | check | outcome |
+|---|---|---|
+| C-1 | upstream storage fault: only storage remediated | PASS |
+| C-2 | downstream targets suppressed, not acted on | PASS |
+| C-5 | telemetry says down, independent probe says up: HOLD, no effect | PASS |
+| L-1 | telemetry is not authenticated: spoofed 'healthy' masks a real fault | LIMITATION |
+
+Full run: 73 checks, 66 PASS, 7 documented LIMITATION, 0 FAIL.
 
 ## Architecture
 
